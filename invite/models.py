@@ -57,8 +57,8 @@ class AbstractInvitation(models.Model):
         help_text="the day on which the superuser invited the potential member",
     )
 
-    permissions = models.ManyToManyField(Permission)
-    groups = models.ManyToManyField(Group)
+    permissions = models.ManyToManyField(Permission, blank=True)
+    groups = models.ManyToManyField(Group, blank=True)
     is_super_user = models.BooleanField(default=False)
 
     def __str__(self):
