@@ -16,8 +16,8 @@ class InviteItem(models.Model):
     email = models.EmailField(max_length=150)
     username = models.CharField(max_length=150)
     greeting = models.TextField(blank=True)
-    permissions = models.ManyToManyField(Permission)
-    groups = models.ManyToManyField(Group)
+    permissions = models.ManyToManyField(Permission, blank=True)
+    groups = models.ManyToManyField(Group, blank=True)
     is_super_user = models.BooleanField(default=False)
 
     def __str__(self):
@@ -57,8 +57,8 @@ class AbstractInvitation(models.Model):
         help_text="the day on which the superuser invited the potential member",
     )
 
-    permissions = models.ManyToManyField(Permission, blank=True)
-    groups = models.ManyToManyField(Group, blank=True)
+    permissions = models.ManyToManyField(Permission)
+    groups = models.ManyToManyField(Group)
     is_super_user = models.BooleanField(default=False)
 
     def __str__(self):
